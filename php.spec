@@ -1102,7 +1102,8 @@ find -name "*README*" | xargs chmod 644
 # php8_module -> php_module to ease upgrades
 # Can't use xargs here because of spaces in filenames
 find -type f -exec sed -i -e 's,php8_module,php_module,g' {} \;
-sed -i -e 's,APLOG_USE_MODULE(php8,APLOG_USE_MODULE(php,g' sapi/apache2handler/*
+# 8.6.1 added sapi/apache2handler/tests. sed -i refuses a directory.
+find sapi/apache2handler -maxdepth 1 -type f -exec sed -i -e 's,APLOG_USE_MODULE(php8,APLOG_USE_MODULE(php,g' {} \;
 
 mkdir -p php-devel/extensions
 mkdir -p php-devel/sapi
